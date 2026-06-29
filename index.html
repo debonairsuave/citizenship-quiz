@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>US Citizenship Civics Quiz - California</title>
+<style>
+  :root { --bg:#f6f7fb; --card:#fff; --ink:#172033; --muted:#657084; --line:#e5e8f0; --accent:#2458ff; --good:#0a8f55; --bad:#c73333; --warn:#f0a400; }
+  *{box-sizing:border-box} body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:radial-gradient(circle at top left,#eef3ff 0,#f8f9fc 36%,#f5f6fa 100%);color:var(--ink)}
+  .wrap{max-width:860px;margin:0 auto;padding:30px 16px 48px}.hero{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;margin-bottom:18px}.badge{display:inline-flex;align-items:center;gap:8px;background:#edf2ff;color:#183fb8;border:1px solid #dbe5ff;border-radius:999px;padding:8px 12px;font-weight:700;font-size:13px}.card{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:24px;box-shadow:0 24px 70px rgba(31,45,78,.10);padding:24px}.title{font-size:34px;line-height:1.05;margin:10px 0 8px;letter-spacing:-.03em}.sub{color:var(--muted);line-height:1.5;margin:0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}.progress{height:10px;background:#e9edf5;border-radius:999px;overflow:hidden;margin:16px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,#2458ff,#5f7cff);transition:.25s}.qnum{color:var(--accent);font-weight:800;font-size:14px;margin-bottom:10px}.question{font-size:24px;line-height:1.22;font-weight:800;letter-spacing:-.02em;margin:0 0 18px}.hint{font-size:14px;color:var(--muted);margin:-8px 0 14px}.answer{width:100%;font:inherit;font-size:18px;padding:16px;border:1.5px solid #d9deea;border-radius:16px;outline:none;background:#fff}.answer:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(36,88,255,.12)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.btn{border:0;border-radius:14px;padding:13px 16px;font-weight:800;font-size:15px;cursor:pointer}.primary{background:var(--accent);color:white}.secondary{background:#eef1f7;color:#20283a}.ghost{background:#fff;border:1px solid var(--line);color:#20283a}.feedback{margin-top:14px;border-radius:18px;padding:14px 16px;line-height:1.45;display:none}.feedback.good{display:block;background:#eaf8f1;border:1px solid #c6ead8;color:#075f3a}.feedback.bad{display:block;background:#fff0f0;border:1px solid #f3c7c7;color:#8b1f1f}.feedback .small{font-size:13px;opacity:.8;margin-top:5px}.review{margin-top:18px}.review-item{border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px;margin:10px 0}.review-item .rhead{font-weight:800}.pill{display:inline-flex;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800;margin-left:6px}.pass{background:#eaf8f1;color:#0a7b4b}.fail{background:#fff0f0;color:#a22}.hidden{display:none}.footer{color:var(--muted);font-size:12px;margin-top:14px;line-height:1.4}.settings{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.toggle{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:14px}.toggle input{width:18px;height:18px}.final-score{font-size:48px;letter-spacing:-.04em;margin:8px 0}.big-result{font-size:24px;font-weight:900;margin:0}.ok{color:var(--good)}.no{color:var(--bad)}
+  @media(max-width:650px){.title{font-size:28px}.question{font-size:21px}.stats{grid-template-columns:repeat(2,1fr)}.hero{display:block}.card{padding:18px}.actions .btn{flex:1}.answer{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="badge">2008 Civics Test · California Answers</div>
+      <h1 class="title">US Citizenship Civics Quiz</h1>
+      <p class="sub">Random 10-question practice test. Type your answer naturally. Spelling, punctuation, spacing, and capitalization are flexible.</p>
+    </div>
+  </div>
+
+  <div id="startCard" class="card">
+    <h2 style="margin-top:0">Practice like the interview</h2>
+    <p class="sub">USCIS asks up to 10 questions. You pass the civics portion by answering at least 6 correctly. This quiz uses California-specific answers where needed.</p>
+    <div class="settings">
+      <label class="toggle"><input id="instantMode" type="checkbox" checked> Show correct answer after each question</label>
+    </div>
+    <div class="actions"><button class="btn primary" onclick="startQuiz()">Start 10-question quiz</button><button class="btn ghost" onclick="studyAll()">Study all questions</button></div>
+    <div class="footer">Note: Current officeholder answers can change. Recheck before the interview.</div>
+  </div>
+
+  <div id="quizCard" class="card hidden">
+    <div class="stats">
+      <div class="stat"><span>Question</span><b id="statQ">1/10</b></div>
+      <div class="stat"><span>Correct</span><b id="statC">0</b></div>
+      <div class="stat"><span>Needed</span><b>6</b></div>
+      <div class="stat"><span>Status</span><b id="statS">-</b></div>
+    </div>
+    <div class="progress"><div id="bar" class="bar"></div></div>
+    <div class="qnum" id="qnum"></div>
+    <h2 class="question" id="question"></h2>
+    <div class="hint" id="hint"></div>
+    <input id="answer" class="answer" placeholder="Type your answer..." autocomplete="off" onkeydown="if(event.key==='Enter') checkAnswer()" />
+    <div class="actions">
+      <button id="checkBtn" class="btn primary" onclick="checkAnswer()">Check answer</button>
+      <button id="nextBtn" class="btn secondary hidden" onclick="nextQuestion()">Next</button>
+      <button class="btn ghost" onclick="restart()">Restart</button>
+    </div>
+    <div id="feedback" class="feedback"></div>
+  </div>
+
+  <div id="resultCard" class="card hidden">
+    <p id="bigResult" class="big-result"></p>
+    <div id="finalScore" class="final-score"></div>
+    <p id="resultText" class="sub"></p>
+    <div class="actions"><button class="btn primary" onclick="startQuiz()">Take another random quiz</button><button class="btn secondary" onclick="showReview()">Review answers</button><button class="btn ghost" onclick="studyAll()">Study all questions</button></div>
+    <div id="review" class="review hidden"></div>
+  </div>
+
+  <div id="studyCard" class="card hidden">
+    <h2 style="margin-top:0">All 100 Questions</h2>
+    <div class="actions" style="margin-bottom:12px"><button class="btn primary" onclick="startQuiz()">Start quiz</button><button class="btn ghost" onclick="restart()">Back</button></div>
+    <div id="studyList"></div>
+  </div>
+</div>
+
+<script>
+const questions = [
+{q:"What is the supreme law of the land?", a:["constitution"]},
+{q:"What does the Constitution do?", a:["sets up the government","defines the government","protects basic rights of americans"]},
+{q:"The idea of self-government is in the first three words of the Constitution. What are these words?", a:["we the people"]},
+{q:"What is an amendment?", a:["change to the constitution","addition to the constitution","a change","an addition"]},
+{q:"What do we call the first ten amendments to the Constitution?", a:["bill of rights"]},
+{q:"What is one right or freedom from the First Amendment?", a:["speech","religion","assembly","press","petition the government"]},
+{q:"How many amendments does the Constitution have?", a:["twenty seven","27"]},
+{q:"What did the Declaration of Independence do?", a:["announced our independence","declared our independence","said the united states is free","announced independence from great britain","declared independence from great britain"]},
+{q:"What are two rights in the Declaration of Independence?", need:2, a:["life","liberty","pursuit of happiness"]},
+{q:"What is freedom of religion?", a:["you can practice any religion","not practice a religion","practice any religion or not practice a religion"]},
+{q:"What is the economic system in the United States?", a:["capitalist economy","market economy"]},
+{q:"What is the rule of law?", a:["everyone must follow the law","leaders must obey the law","government must obey the law","no one is above the law"]},
+{q:"Name one branch or part of the government.", a:["congress","legislative","president","executive","courts","judicial"]},
+{q:"What stops one branch of government from becoming too powerful?", a:["checks and balances","separation of powers"]},
+{q:"Who is in charge of the executive branch?", a:["president"]},
+{q:"Who makes federal laws?", a:["congress","senate and house","senate and house of representatives","us legislature","national legislature","legislature"]},
+{q:"What are the two parts of the U.S. Congress?", a:["senate and house","senate and house of representatives","house and senate","house of representatives and senate"]},
+{q:"How many U.S. Senators are there?", a:["one hundred","100"]},
+{q:"We elect a U.S. Senator for how many years?", a:["six","6"]},
+{q:"Who is one of your state's U.S. Senators now?", a:["alex padilla","adam schiff","padilla","schiff"]},
+{q:"The House of Representatives has how many voting members?", a:["four hundred thirty five","435"]},
+{q:"We elect a U.S. Representative for how many years?", a:["two","2"]},
+{q:"Name your U.S. Representative. California, Yorba Linda answer.", a:["young kim","kim"]},
+{q:"Who does a U.S. Senator represent?", a:["all people of the state","all people in the state","the people of the state"]},
+{q:"Why do some states have more Representatives than other states?", a:["state population","they have more people","some states have more people","because of the states population","population"]},
+{q:"We elect a President for how many years?", a:["four","4"]},
+{q:"In what month do we vote for President?", a:["november"]},
+{q:"What is the name of the President of the United States now?", a:["donald trump","donald j trump","trump"]},
+{q:"What is the name of the Vice President of the United States now?", a:["jd vance","j d vance","vance"]},
+{q:"If the President can no longer serve, who becomes President?", a:["vice president"]},
+{q:"If both the President and the Vice President can no longer serve, who becomes President?", a:["speaker of the house"]},
+{q:"Who is the Commander in Chief of the military?", a:["president"]},
+{q:"Who signs bills to become laws?", a:["president"]},
+{q:"Who vetoes bills?", a:["president"]},
+{q:"What does the President's Cabinet do?", a:["advises the president","advise the president"]},
+{q:"What are two Cabinet-level positions?", need:2, a:["secretary of agriculture","secretary of commerce","secretary of defense","secretary of education","secretary of energy","secretary of health and human services","secretary of homeland security","secretary of housing and urban development","secretary of the interior","secretary of labor","secretary of state","secretary of transportation","secretary of the treasury","secretary of veterans affairs","attorney general","vice president","agriculture","commerce","defense","education","energy","health and human services","homeland security","housing and urban development","interior","labor","state","transportation","treasury","veterans affairs"]},
+{q:"What does the judicial branch do?", a:["reviews laws","explains laws","resolves disputes","decides if a law goes against the constitution"]},
+{q:"What is the highest court in the United States?", a:["supreme court"]},
+{q:"How many justices are on the Supreme Court?", a:["nine","9"]},
+{q:"Who is the Chief Justice of the United States now?", a:["john roberts","john g roberts","john g roberts jr","roberts"]},
+{q:"Under our Constitution, some powers belong to the federal government. What is one power of the federal government?", a:["print money","declare war","create an army","make treaties"]},
+{q:"Under our Constitution, some powers belong to the states. What is one power of the states?", a:["provide schooling and education","provide education","provide protection","police","provide safety","fire departments","give a drivers license","driver license","approve zoning and land use","zoning","land use"]},
+{q:"Who is the Governor of your state now? California answer.", a:["gavin newsom","newsom"]},
+{q:"What is the capital of your state? California answer.", a:["sacramento"]},
+{q:"What are the two major political parties in the United States?", a:["democratic and republican","republican and democratic","democrat and republican","republican and democrat"]},
+{q:"What is the political party of the President now?", a:["republican","republican party"]},
+{q:"What is the name of the Speaker of the House of Representatives now?", a:["mike johnson","james michael johnson","johnson"]},
+{q:"There are four amendments to the Constitution about who can vote. Describe one of them.", a:["citizens eighteen and older can vote","citizens 18 and older can vote","you do not have to pay a poll tax to vote","any citizen can vote","women and men can vote","male citizen of any race can vote","18 and older can vote"]},
+{q:"What is one responsibility that is only for United States citizens?", a:["serve on a jury","vote in a federal election"]},
+{q:"Name one right only for United States citizens.", a:["vote in a federal election","run for federal office"]},
+{q:"What are two rights of everyone living in the United States?", need:2, a:["freedom of expression","freedom of speech","freedom of assembly","freedom to petition the government","freedom of religion","right to bear arms"]},
+{q:"What do we show loyalty to when we say the Pledge of Allegiance?", a:["united states","flag"]},
+{q:"What is one promise you make when you become a United States citizen?", a:["give up loyalty to other countries","defend the constitution and laws of the united states","obey the laws of the united states","serve in the us military if needed","serve the nation if needed","be loyal to the united states"]},
+{q:"How old do citizens have to be to vote for President?", a:["eighteen and older","18 and older","eighteen","18"]},
+{q:"What are two ways that Americans can participate in their democracy?", need:2, a:["vote","join a political party","help with a campaign","join a civic group","join a community group","give an elected official your opinion","call senators and representatives","publicly support or oppose an issue or policy","run for office","write to a newspaper"]},
+{q:"When is the last day you can send in federal income tax forms?", a:["april 15","april fifteenth"]},
+{q:"When must all men register for the Selective Service?", a:["at age eighteen","at age 18","between eighteen and twenty six","between 18 and 26","18 to 26","eighteen to twenty six"]},
+{q:"What is one reason colonists came to America?", a:["freedom","political liberty","religious freedom","economic opportunity","practice their religion","escape persecution"]},
+{q:"Who lived in America before the Europeans arrived?", a:["american indians","native americans"]},
+{q:"What group of people was taken to America and sold as slaves?", a:["africans","people from africa"]},
+{q:"Why did the colonists fight the British?", a:["high taxes","taxation without representation","british army stayed in their houses","boarding","quartering","they did not have self government","no self government"]},
+{q:"Who wrote the Declaration of Independence?", a:["thomas jefferson","jefferson"]},
+{q:"When was the Declaration of Independence adopted?", a:["july 4 1776","july fourth 1776","1776"]},
+{q:"There were 13 original states. Name three.", need:3, a:["new hampshire","massachusetts","rhode island","connecticut","new york","new jersey","pennsylvania","delaware","maryland","virginia","north carolina","south carolina","georgia"]},
+{q:"What happened at the Constitutional Convention?", a:["constitution was written","founding fathers wrote the constitution"]},
+{q:"When was the Constitution written?", a:["1787"]},
+{q:"The Federalist Papers supported the passage of the U.S. Constitution. Name one of the writers.", a:["james madison","alexander hamilton","john jay","publius","madison","hamilton","jay"]},
+{q:"What is one thing Benjamin Franklin is famous for?", a:["us diplomat","oldest member of the constitutional convention","first postmaster general","writer of poor richards almanac","started the first free libraries"]},
+{q:"Who is the Father of Our Country?", a:["george washington","washington"]},
+{q:"Who was the first President?", a:["george washington","washington"]},
+{q:"What territory did the United States buy from France in 1803?", a:["louisiana territory","louisiana"]},
+{q:"Name one war fought by the United States in the 1800s.", a:["war of 1812","mexican american war","civil war","spanish american war"]},
+{q:"Name the U.S. war between the North and the South.", a:["civil war","war between the states"]},
+{q:"Name one problem that led to the Civil War.", a:["slavery","economic reasons","states rights"]},
+{q:"What was one important thing that Abraham Lincoln did?", a:["freed the slaves","emancipation proclamation","saved the union","preserved the union","led the united states during the civil war"]},
+{q:"What did the Emancipation Proclamation do?", a:["freed the slaves","freed slaves in the confederacy","freed slaves in the confederate states","freed slaves in most southern states"]},
+{q:"What did Susan B. Anthony do?", a:["fought for womens rights","fought for civil rights"]},
+{q:"Name one war fought by the United States in the 1900s.", a:["world war i","world war one","world war 1","world war ii","world war two","world war 2","korean war","vietnam war","persian gulf war","gulf war"]},
+{q:"Who was President during World War I?", a:["woodrow wilson","wilson"]},
+{q:"Who was President during the Great Depression and World War II?", a:["franklin roosevelt","roosevelt","fdr"]},
+{q:"Who did the United States fight in World War II?", need:3, a:["japan","germany","italy"]},
+{q:"Before he was President, Eisenhower was a general. What war was he in?", a:["world war ii","world war two","world war 2"]},
+{q:"During the Cold War, what was the main concern of the United States?", a:["communism"]},
+{q:"What movement tried to end racial discrimination?", a:["civil rights","civil rights movement"]},
+{q:"What did Martin Luther King, Jr. do?", a:["fought for civil rights","worked for equality for all americans"]},
+{q:"What major event happened on September 11, 2001, in the United States?", a:["terrorists attacked the united states","terrorist attack","terrorists attacked"]},
+{q:"Name one American Indian tribe in the United States.", a:["cherokee","navajo","sioux","chippewa","choctaw","pueblo","apache","iroquois","creek","blackfeet","seminole","cheyenne","arawak","shawnee","mohegan","huron","oneida","lakota","crow","teton","hopi","inuit"]},
+{q:"Name one of the two longest rivers in the United States.", a:["missouri river","mississippi river","missouri","mississippi"]},
+{q:"What ocean is on the West Coast of the United States?", a:["pacific ocean","pacific"]},
+{q:"What ocean is on the East Coast of the United States?", a:["atlantic ocean","atlantic"]},
+{q:"Name one U.S. territory.", a:["puerto rico","us virgin islands","u s virgin islands","american samoa","northern mariana islands","guam"]},
+{q:"Name one state that borders Canada.", a:["maine","new hampshire","vermont","new york","pennsylvania","ohio","michigan","minnesota","north dakota","montana","idaho","washington","alaska"]},
+{q:"Name one state that borders Mexico.", a:["california","arizona","new mexico","texas"]},
+{q:"What is the capital of the United States?", a:["washington dc","washington d c","dc","d c"]},
+{q:"Where is the Statue of Liberty?", a:["new york","new york harbor","liberty island","new jersey","near new york city","hudson river"]},
+{q:"Why does the flag have 13 stripes?", a:["because there were 13 original colonies","stripes represent the original colonies","13 original colonies","original colonies"]},
+{q:"Why does the flag have 50 stars?", a:["one star for each state","each star represents a state","there are 50 states","50 states"]},
+{q:"What is the name of the national anthem?", a:["star spangled banner","the star spangled banner"]},
+{q:"When do we celebrate Independence Day?", a:["july 4","july fourth"]},
+{q:"Name two national U.S. holidays.", need:2, a:["new years day","martin luther king jr day","presidents day","memorial day","juneteenth","independence day","labor day","columbus day","veterans day","thanksgiving","christmas"]}
+];
+
+let quiz=[], idx=0, correct=0, answered=false, history=[];
+const $=id=>document.getElementById(id);
+function normalize(s){
+  return (s||'').toLowerCase().replace(/&/g,' and ').replace(/u\.s\.|u s/g,' us ').replace(/[^a-z0-9\s]/g,' ').replace(/\b(the|a|an)\b/g,' ').replace(/\s+/g,' ').trim();
+}
+function compact(s){return normalize(s).replace(/\s/g,'');}
+function levenshtein(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 99;let dp=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)dp[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)dp[i][j]=Math.min(dp[i-1][j]+1,dp[i][j-1]+1,dp[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return dp[m][n];}
+function matches(user, ans){
+  const u=normalize(user), aa=normalize(ans); if(!u) return false;
+  if(u===aa || u.includes(aa) || aa.includes(u)) return true;
+  const cu=compact(user), ca=compact(ans); if(cu===ca || cu.includes(ca) || ca.includes(cu)) return true;
+  if(ca.length>=5 && levenshtein(cu, ca)<=2) return true;
+  return false;
+}
+function isCorrect(item, user){
+  const need=item.need||1; let hit=[];
+  item.a.forEach(ans=>{ if(matches(user, ans) && !hit.some(h=>normalize(h)===normalize(ans))) hit.push(ans); });
+  if(need===1) return hit.length>=1;
+  // avoid counting broad Cabinet aliases too generously when a full secretary phrase is also present
+  const unique = new Set(hit.map(h=>normalize(h).replace(/^secretary of /,'')));
+  return unique.size>=need;
+}
+function accepted(item){
+  if(item.need) return `Need ${item.need}: ` + item.a.slice(0, Math.min(item.a.length, 18)).join('; ') + (item.a.length>18?'...':'');
+  return item.a.join('; ');
+}
+function shuffle(arr){return [...arr].sort(()=>Math.random()-.5)}
+function startQuiz(){
+  quiz=shuffle(questions).slice(0,10); idx=0; correct=0; history=[]; answered=false;
+  $('startCard').classList.add('hidden'); $('resultCard').classList.add('hidden'); $('studyCard').classList.add('hidden'); $('quizCard').classList.remove('hidden');
+  renderQ();
+}
+function renderQ(){
+  const item=quiz[idx]; answered=false; $('answer').value=''; $('answer').disabled=false; $('answer').focus();
+  $('qnum').textContent=`Question ${idx+1} of 10`; $('question').textContent=item.q; $('hint').textContent=item.need?`This question requires ${item.need} answers. Separate them with commas or just type them in one sentence.`:'';
+  $('statQ').textContent=`${idx+1}/10`; $('statC').textContent=correct; $('statS').textContent= correct>=6?'Passing':'-'; $('bar').style.width=`${idx*10}%`;
+  $('feedback').className='feedback'; $('feedback').style.display='none'; $('checkBtn').classList.remove('hidden'); $('nextBtn').classList.add('hidden');
+}
+function checkAnswer(){
+  if(answered) return; const item=quiz[idx], user=$('answer').value; const ok=isCorrect(item,user); if(ok) correct++;
+  history.push({q:item.q,user:user||'(blank)',ok,accepted:accepted(item)}); answered=true; $('answer').disabled=true; $('statC').textContent=correct; $('statS').textContent=correct>=6?'Passing':'-';
+  const fb=$('feedback'); fb.className='feedback '+(ok?'good':'bad'); fb.style.display='block';
+  fb.innerHTML=(ok?'<b>Correct.</b>':'<b>Not accepted.</b>')+`<div class="small">Accepted answer(s): ${accepted(item)}</div>`;
+  $('checkBtn').classList.add('hidden'); $('nextBtn').classList.remove('hidden'); $('bar').style.width=`${(idx+1)*10}%`;
+  if(!$('instantMode').checked){ fb.style.display='none'; }
+}
+function nextQuestion(){ if(!answered) checkAnswer(); if(idx<9){idx++; renderQ();} else finish(); }
+function finish(){
+  $('quizCard').classList.add('hidden'); $('resultCard').classList.remove('hidden'); const pass=correct>=6;
+  $('bigResult').innerHTML=pass?'<span class="ok">Pass</span>':'<span class="no">Not passed</span>';
+  $('finalScore').textContent=`${correct}/10`;
+  $('resultText').textContent=pass?'You met the USCIS civics test passing threshold. Keep practicing until the answers feel automatic.':'You need 6 correct to pass. Review the missed answers and run another random quiz.';
+}
+function showReview(){
+  const r=$('review'); r.classList.toggle('hidden');
+  r.innerHTML=history.map((h,i)=>`<div class="review-item"><div class="rhead">${i+1}. ${h.q} <span class="pill ${h.ok?'pass':'fail'}">${h.ok?'Correct':'Missed'}</span></div><div>Your answer: ${escapeHtml(h.user)}</div><div class="small">Accepted: ${escapeHtml(h.accepted)}</div></div>`).join('');
+}
+function studyAll(){
+  $('startCard').classList.add('hidden'); $('quizCard').classList.add('hidden'); $('resultCard').classList.add('hidden'); $('studyCard').classList.remove('hidden');
+  $('studyList').innerHTML=questions.map((it,i)=>`<div class="review-item"><div class="rhead">${i+1}. ${it.q}</div><div class="small">${escapeHtml(accepted(it))}</div></div>`).join('');
+}
+function restart(){ $('quizCard').classList.add('hidden'); $('resultCard').classList.add('hidden'); $('studyCard').classList.add('hidden'); $('startCard').classList.remove('hidden'); }
+function escapeHtml(s){return String(s).replace(/[&<>'"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
+</script>
+</body>
+</html>
